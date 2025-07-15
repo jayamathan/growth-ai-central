@@ -30,7 +30,11 @@ const HeroSection = () => {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-gradient-primary hover:shadow-glow text-primary-foreground">
+            <Button 
+              size="lg" 
+              className="bg-gradient-primary hover:shadow-glow text-primary-foreground"
+              onClick={() => window.location.href = '/dashboard'}
+            >
               Start Free Trial
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
