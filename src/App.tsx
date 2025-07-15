@@ -11,6 +11,7 @@ import Dashboard from "./pages/Dashboard";
 import CalendarPage from "./pages/CalendarPage";
 import SEOPage from "./pages/SEOPage";
 import AnalyticsPage from "./pages/AnalyticsPage";
+import CampaignsPage from "./pages/CampaignsPage";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +29,7 @@ const App = () => (
             <Route path="calendar" element={<CalendarPage />} />
             <Route path="seo" element={<SEOPage />} />
             <Route path="analytics" element={<AnalyticsPage />} />
+            <Route path="campaigns" element={<CampaignsPage />} />
           </Route>
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
