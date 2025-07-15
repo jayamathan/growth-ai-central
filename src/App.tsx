@@ -7,7 +7,6 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import { DashboardLayout } from "./components/DashboardLayout";
 import DashboardHome from "./pages/DashboardHome";
-import Dashboard from "./pages/Dashboard";
 import CalendarPage from "./pages/CalendarPage";
 import SEOPage from "./pages/SEOPage";
 import AnalyticsPage from "./pages/AnalyticsPage";
@@ -25,7 +24,6 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/dashboard" element={<DashboardLayout />}>
             <Route index element={<DashboardHome />} />
-            <Route path="content" element={<Dashboard />} />
             <Route path="calendar" element={<CalendarPage />} />
             <Route path="seo" element={<SEOPage />} />
             <Route path="analytics" element={<AnalyticsPage />} />
