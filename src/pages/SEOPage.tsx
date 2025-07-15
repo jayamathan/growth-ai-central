@@ -5,7 +5,8 @@ import { Badge } from '@/components/ui/badge';
 import { SEODashboard } from '@/components/seo/SEODashboard';
 import { KeywordResearch } from '@/components/seo/KeywordResearch';
 import { ContentOptimizer } from '@/components/seo/ContentOptimizer';
-import { LocalGeoSEO } from '@/components/seo/LocalGeoSEO';
+import { LocalSEO } from '@/components/seo/LocalSEO';
+import { GenerativeEngineOptimization } from '@/components/seo/GenerativeEngineOptimization';
 import { SEOAudit } from '@/components/seo/SEOAudit';
 import { SEOBriefGenerator } from '@/components/seo/SEOBriefGenerator';
 import { AIVisibilityTracker } from '@/components/seo/AIVisibilityTracker';
@@ -113,35 +114,14 @@ export default function SEOPage() {
 
       {/* Main Content */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-        <TabsList className="grid w-full grid-cols-7 lg:grid-cols-7">
-          <TabsTrigger value="dashboard" className="flex items-center gap-2">
-            <Globe className="w-4 h-4" />
-            Dashboard
-          </TabsTrigger>
-          <TabsTrigger value="keywords" className="flex items-center gap-2">
-            <Search className="w-4 h-4" />
-            Keywords
-          </TabsTrigger>
-          <TabsTrigger value="content" className="flex items-center gap-2">
-            <FileText className="w-4 h-4" />
-            Content
-          </TabsTrigger>
-          <TabsTrigger value="local-geo" className="flex items-center gap-2">
-            <MapPin className="w-4 h-4" />
-            Local & GEO
-          </TabsTrigger>
-          <TabsTrigger value="brief" className="flex items-center gap-2">
-            <FileText className="w-4 h-4" />
-            Brief
-          </TabsTrigger>
-          <TabsTrigger value="ai" className="flex items-center gap-2">
-            <Bot className="w-4 h-4" />
-            AI Visibility
-          </TabsTrigger>
-          <TabsTrigger value="audit" className="flex items-center gap-2">
-            <CheckCircle className="w-4 h-4" />
-            Audit
-          </TabsTrigger>
+        <TabsList className="grid w-full grid-cols-7">
+          <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
+          <TabsTrigger value="keywords">Keywords</TabsTrigger>
+          <TabsTrigger value="content">Content</TabsTrigger>
+          <TabsTrigger value="local">Local SEO</TabsTrigger>
+          <TabsTrigger value="geo">GEO</TabsTrigger>
+          <TabsTrigger value="brief">Brief</TabsTrigger>
+          <TabsTrigger value="audit">Audit</TabsTrigger>
         </TabsList>
 
         <TabsContent value="dashboard" className="space-y-4">
@@ -156,8 +136,12 @@ export default function SEOPage() {
           <ContentOptimizer />
         </TabsContent>
 
-        <TabsContent value="local-geo" className="space-y-4">
-          <LocalGeoSEO />
+        <TabsContent value="local" className="space-y-6">
+          <LocalSEO />
+        </TabsContent>
+
+        <TabsContent value="geo" className="space-y-6">
+          <GenerativeEngineOptimization />
         </TabsContent>
 
         <TabsContent value="brief" className="space-y-4">

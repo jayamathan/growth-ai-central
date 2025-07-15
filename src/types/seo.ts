@@ -114,8 +114,8 @@ export interface SEOPerformanceMetrics {
   featuredSnippets: number;
 }
 
-// New GEO Optimization interfaces
-export interface GeoTargeting {
+// Geographic Targeting interfaces (for Local SEO)
+export interface GeographicTargeting {
   id: string;
   city: string;
   state: string;
@@ -127,12 +127,102 @@ export interface GeoTargeting {
   isActive: boolean;
 }
 
-export interface GeoKeyword extends SEOKeyword {
+export interface LocalKeyword extends SEOKeyword {
   geoRelevanceScore: number;
   localIntent: number;
   targetLocation: string;
   nearMeVariants: string[];
   localCompetition: 'low' | 'medium' | 'high';
+}
+
+// Generative Engine Optimization interfaces
+export interface GenerativeEngineOptimization {
+  id: string;
+  brandName: string;
+  targetKeywords: string[];
+  aiSearchVisibility: AISearchVisibility;
+  conversationalOptimization: ConversationalOptimization;
+  sourceCredibility: SourceCredibility;
+  lastUpdated: Date;
+}
+
+export interface AISearchVisibility {
+  chatGPTMentions: number;
+  claudeMentions: number;
+  perplexityMentions: number;
+  bingChatMentions: number;
+  bardMentions: number;
+  overallVisibilityScore: number;
+  mentionContext: MentionContext[];
+}
+
+export interface MentionContext {
+  platform: 'ChatGPT' | 'Claude' | 'Perplexity' | 'Bing Chat' | 'Bard';
+  query: string;
+  mentionType: 'direct' | 'indirect' | 'referenced';
+  sentiment: 'positive' | 'neutral' | 'negative';
+  context: string;
+  sourceLinks: string[];
+  timestamp: Date;
+}
+
+export interface ConversationalOptimization {
+  faqStructure: FAQStructure[];
+  questionAnswerPairs: QuestionAnswerPair[];
+  conversationalKeywords: string[];
+  naturalLanguageQueries: string[];
+  optimizationScore: number;
+}
+
+export interface FAQStructure {
+  question: string;
+  answer: string;
+  keywords: string[];
+  aiRelevanceScore: number;
+}
+
+export interface QuestionAnswerPair {
+  question: string;
+  answer: string;
+  variations: string[];
+  category: string;
+  priority: 'high' | 'medium' | 'low';
+}
+
+export interface SourceCredibility {
+  authorityScore: number;
+  trustSignals: TrustSignal[];
+  citations: SourceCitation[];
+  expertiseMarkers: ExpertiseMarker[];
+  credibilityFactors: CredibilityFactor[];
+}
+
+export interface TrustSignal {
+  type: 'about_page' | 'contact_info' | 'privacy_policy' | 'terms_of_service' | 'ssl_certificate';
+  status: 'present' | 'missing' | 'needs_improvement';
+  impact: 'high' | 'medium' | 'low';
+}
+
+export interface SourceCitation {
+  url: string;
+  title: string;
+  domain: string;
+  authorityScore: number;
+  relevanceScore: number;
+  lastChecked: Date;
+}
+
+export interface ExpertiseMarker {
+  type: 'author_bio' | 'credentials' | 'experience' | 'testimonials' | 'case_studies';
+  description: string;
+  strength: 'strong' | 'moderate' | 'weak';
+}
+
+export interface CredibilityFactor {
+  factor: string;
+  score: number;
+  description: string;
+  recommendations: string[];
 }
 
 export interface LocationMetadata {
@@ -165,7 +255,7 @@ export interface MultiLocationProfile {
   website: string;
   isActive: boolean;
   geoRelevanceScore: number;
-  localKeywords: GeoKeyword[];
+  localKeywords: LocalKeyword[];
 }
 
 // SEO Brief Generator interfaces

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { 
-  GeoTargeting, 
-  GeoKeyword, 
+  GeographicTargeting, 
+  LocalKeyword, 
   LocationMetadata, 
   LocalCitation, 
   MultiLocationProfile 
