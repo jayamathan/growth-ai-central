@@ -30,8 +30,5 @@ export function FeatureIntroCard({
         return "bg-card border-border";
     }
   };
-  return <Card className={`${getVariantStyles()} transition-all duration-200`}>
-      
-      
-    </Card>;
+  return;
 }
