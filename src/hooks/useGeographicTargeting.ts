@@ -7,8 +7,8 @@ import {
   MultiLocationProfile 
 } from '@/types/seo';
 
-// Mock data for geo optimization
-const mockGeoTargeting: GeoTargeting[] = [
+// Mock data for geographic targeting
+const mockGeographicTargeting: GeographicTargeting[] = [
   {
     id: '1',
     city: 'San Francisco',
@@ -33,7 +33,7 @@ const mockGeoTargeting: GeoTargeting[] = [
   },
 ];
 
-const mockGeoKeywords: GeoKeyword[] = [
+const mockLocalKeywords: LocalKeyword[] = [
   {
     id: '1',
     keyword: 'marketing agency San Francisco',
@@ -150,7 +150,7 @@ const mockMultiLocationProfiles: MultiLocationProfile[] = [
     website: 'https://youragency.com/sf',
     isActive: true,
     geoRelevanceScore: 92,
-    localKeywords: mockGeoKeywords,
+    localKeywords: mockLocalKeywords,
   },
   {
     id: '2',
@@ -167,9 +167,9 @@ const mockMultiLocationProfiles: MultiLocationProfile[] = [
   },
 ];
 
-export const useGeoOptimization = () => {
-  const [geoTargeting, setGeoTargeting] = useState<GeoTargeting[]>([]);
-  const [geoKeywords, setGeoKeywords] = useState<GeoKeyword[]>([]);
+export const useGeographicTargeting = () => {
+  const [geographicTargeting, setGeographicTargeting] = useState<GeographicTargeting[]>([]);
+  const [localKeywords, setLocalKeywords] = useState<LocalKeyword[]>([]);
   const [locationMetadata, setLocationMetadata] = useState<LocationMetadata | null>(null);
   const [localCitations, setLocalCitations] = useState<LocalCitation[]>([]);
   const [multiLocationProfiles, setMultiLocationProfiles] = useState<MultiLocationProfile[]>([]);
@@ -178,8 +178,8 @@ export const useGeoOptimization = () => {
   useEffect(() => {
     // Simulate loading data
     setTimeout(() => {
-      setGeoTargeting(mockGeoTargeting);
-      setGeoKeywords(mockGeoKeywords);
+      setGeographicTargeting(mockGeographicTargeting);
+      setLocalKeywords(mockLocalKeywords);
       setLocationMetadata(mockLocationMetadata);
       setLocalCitations(mockLocalCitations);
       setMultiLocationProfiles(mockMultiLocationProfiles);
@@ -187,35 +187,35 @@ export const useGeoOptimization = () => {
     }, 1000);
   }, []);
 
-  const addGeoTarget = (target: GeoTargeting) => {
-    setGeoTargeting(prev => [...prev, target]);
+  const addGeographicTarget = (target: GeographicTargeting) => {
+    setGeographicTargeting(prev => [...prev, target]);
   };
 
-  const updateGeoTarget = (id: string, updates: Partial<GeoTargeting>) => {
-    setGeoTargeting(prev => 
+  const updateGeographicTarget = (id: string, updates: Partial<GeographicTargeting>) => {
+    setGeographicTargeting(prev => 
       prev.map(target => 
         target.id === id ? { ...target, ...updates } : target
       )
     );
   };
 
-  const removeGeoTarget = (id: string) => {
-    setGeoTargeting(prev => prev.filter(target => target.id !== id));
+  const removeGeographicTarget = (id: string) => {
+    setGeographicTargeting(prev => prev.filter(target => target.id !== id));
   };
 
-  const generateGeoKeywords = (location: string) => {
-    // Mock geo keyword generation
+  const generateLocalKeywords = (location: string) => {
+    // Mock local keyword generation
     const baseKeywords = ['marketing agency', 'digital marketing', 'SEO services', 'content marketing'];
-    const geoVariants = baseKeywords.map(keyword => ({
-      ...mockGeoKeywords[0],
+    const localVariants = baseKeywords.map(keyword => ({
+      ...mockLocalKeywords[0],
       id: Math.random().toString(),
       keyword: `${keyword} ${location}`,
       geoRelevanceScore: Math.floor(Math.random() * 30) + 70,
       targetLocation: location,
     }));
     
-    setGeoKeywords(prev => [...prev, ...geoVariants]);
-    return geoVariants;
+    setLocalKeywords(prev => [...prev, ...localVariants]);
+    return localVariants;
   };
 
   const generateLocationMetadata = (location: string) => {
@@ -281,16 +281,16 @@ export const useGeoOptimization = () => {
   };
 
   return {
-    geoTargeting,
-    geoKeywords,
+    geographicTargeting,
+    localKeywords,
     locationMetadata,
     localCitations,
     multiLocationProfiles,
     loading,
-    addGeoTarget,
-    updateGeoTarget,
-    removeGeoTarget,
-    generateGeoKeywords,
+    addGeographicTarget,
+    updateGeographicTarget,
+    removeGeographicTarget,
+    generateLocalKeywords,
     generateLocationMetadata,
     addMultiLocationProfile,
     updateMultiLocationProfile,
