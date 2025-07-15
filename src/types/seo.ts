@@ -113,3 +113,210 @@ export interface SEOPerformanceMetrics {
   impressions: number;
   featuredSnippets: number;
 }
+
+// New GEO Optimization interfaces
+export interface GeoTargeting {
+  id: string;
+  city: string;
+  state: string;
+  zipCode: string;
+  region: string;
+  country: string;
+  radius: number;
+  population: number;
+  isActive: boolean;
+}
+
+export interface GeoKeyword extends SEOKeyword {
+  geoRelevanceScore: number;
+  localIntent: number;
+  targetLocation: string;
+  nearMeVariants: string[];
+  localCompetition: 'low' | 'medium' | 'high';
+}
+
+export interface LocationMetadata {
+  altTextSuggestions: string[];
+  openGraphTags: { [key: string]: string };
+  titleTagSuggestions: string[];
+  schemaMarkup: string;
+  metaDescriptions: string[];
+}
+
+export interface LocalCitation {
+  id: string;
+  name: string;
+  url: string;
+  category: string;
+  domainAuthority: number;
+  priority: 'high' | 'medium' | 'low';
+  status: 'claimed' | 'unclaimed' | 'inconsistent';
+  relevanceScore: number;
+}
+
+export interface MultiLocationProfile {
+  id: string;
+  businessName: string;
+  address: string;
+  city: string;
+  state: string;
+  zipCode: string;
+  phone: string;
+  website: string;
+  isActive: boolean;
+  geoRelevanceScore: number;
+  localKeywords: GeoKeyword[];
+}
+
+// SEO Brief Generator interfaces
+export interface SEOBrief {
+  id: string;
+  topic: string;
+  primaryKeyword: string;
+  h1Suggestions: string[];
+  headingStructure: BriefHeadingStructure[];
+  metaDescription: string;
+  targetWordCount: number;
+  primaryKeywords: string[];
+  secondaryKeywords: string[];
+  semanticKeywords: string[];
+  geoFactors?: GeoFactors;
+  readabilityScore: number;
+  seoScore: number;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface BriefHeadingStructure {
+  level: 1 | 2 | 3 | 4 | 5 | 6;
+  suggestion: string;
+  keywords: string[];
+  isRequired: boolean;
+}
+
+export interface GeoFactors {
+  targetLocation: string;
+  localKeywords: string[];
+  locationSpecificH2s: string[];
+  localBusinessMentions: string[];
+  nearMeVariations: string[];
+}
+
+// AI Visibility Tracker interfaces
+export interface AIVisibilityMetrics {
+  id: string;
+  brandName: string;
+  keywords: string[];
+  gptVisibility: GPTVisibilityData;
+  sgeVisibility: SGEVisibilityData;
+  localPackVisibility: LocalPackVisibilityData;
+  aiSnippetOptimization: AISnippetSuggestion[];
+  lastScanned: Date;
+  nextScan: Date;
+  alertSettings: VisibilityAlertSettings;
+}
+
+export interface GPTVisibilityData {
+  isFeatured: boolean;
+  mentions: number;
+  context: string;
+  sentiment: 'positive' | 'neutral' | 'negative';
+  sourceLinks: string[];
+  lastUpdated: Date;
+}
+
+export interface SGEVisibilityData {
+  isInResults: boolean;
+  position: number;
+  snippetText: string;
+  sourceUrl: string;
+  confidenceScore: number;
+  lastSeen: Date;
+}
+
+export interface LocalPackVisibilityData {
+  isInPack: boolean;
+  position?: number;
+  mapVisibility: boolean;
+  reviewsCount: number;
+  rating: number;
+  lastUpdated: Date;
+}
+
+export interface AISnippetSuggestion {
+  id: string;
+  type: 'structured_data' | 'intro_optimization' | 'faq_addition' | 'schema_markup';
+  title: string;
+  description: string;
+  implementation: string;
+  impact: 'high' | 'medium' | 'low';
+  priority: number;
+}
+
+export interface VisibilityAlertSettings {
+  emailNotifications: boolean;
+  rankingDropThreshold: number;
+  visibilityLossAlert: boolean;
+  newMentionAlert: boolean;
+  scanFrequency: 'daily' | 'weekly' | 'monthly';
+}
+
+// Competitor GEO Gap Analysis interfaces
+export interface CompetitorGeoGap {
+  id: string;
+  competitorDomains: string[];
+  targetRegion: string;
+  analysis: GeoGapAnalysis;
+  recommendations: GapRecommendation[];
+  createdAt: Date;
+  lastUpdated: Date;
+}
+
+export interface GeoGapAnalysis {
+  totalGaps: number;
+  highOpportunityGaps: GeoKeywordGap[];
+  mediumOpportunityGaps: GeoKeywordGap[];
+  lowOpportunityGaps: GeoKeywordGap[];
+  competitorOverlap: CompetitorOverlap[];
+}
+
+export interface GeoKeywordGap {
+  keyword: string;
+  searchVolume: number;
+  localIntentScore: number;
+  competitorRankings: CompetitorRanking[];
+  userRanking?: number;
+  opportunity: 'high' | 'medium' | 'low';
+  difficulty: number;
+  contentSuggestion: string;
+  estimatedTraffic: number;
+}
+
+export interface CompetitorRanking {
+  domain: string;
+  position: number;
+  url: string;
+  title: string;
+  metaDescription: string;
+}
+
+export interface CompetitorOverlap {
+  competitor: string;
+  sharedKeywords: number;
+  uniqueKeywords: number;
+  overlapPercentage: number;
+  strongerIn: string[];
+  weakerIn: string[];
+}
+
+export interface GapRecommendation {
+  id: string;
+  type: 'content_creation' | 'page_optimization' | 'local_citation' | 'schema_markup';
+  title: string;
+  description: string;
+  keywords: string[];
+  estimatedImpact: number;
+  difficulty: 'easy' | 'medium' | 'hard';
+  priority: number;
+  actionItems: string[];
+}

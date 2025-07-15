@@ -8,6 +8,7 @@ import { ContentOptimizer } from '@/components/seo/ContentOptimizer';
 import { LocalSEO } from '@/components/seo/LocalSEO';
 import { CompetitorAnalysis } from '@/components/seo/CompetitorAnalysis';
 import { SEOAudit } from '@/components/seo/SEOAudit';
+import { GeoOptimizationModule } from '@/components/seo/GeoOptimizationModule';
 import { useSEOData } from '@/hooks/useSEOData';
 import { 
   Search, 
@@ -110,7 +111,7 @@ export default function SEOPage() {
 
       {/* Main Content */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-        <TabsList className="grid w-full grid-cols-6">
+        <TabsList className="grid w-full grid-cols-7">
           <TabsTrigger value="overview" className="flex items-center gap-2">
             <Globe className="w-4 h-4" />
             Overview
@@ -122,6 +123,10 @@ export default function SEOPage() {
           <TabsTrigger value="content" className="flex items-center gap-2">
             <FileText className="w-4 h-4" />
             Content
+          </TabsTrigger>
+          <TabsTrigger value="geo" className="flex items-center gap-2">
+            <Target className="w-4 h-4" />
+            GEO
           </TabsTrigger>
           <TabsTrigger value="local" className="flex items-center gap-2">
             <MapPin className="w-4 h-4" />
@@ -147,6 +152,10 @@ export default function SEOPage() {
 
         <TabsContent value="content" className="space-y-4">
           <ContentOptimizer />
+        </TabsContent>
+
+        <TabsContent value="geo" className="space-y-4">
+          <GeoOptimizationModule />
         </TabsContent>
 
         <TabsContent value="local" className="space-y-4">
