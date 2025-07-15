@@ -16,8 +16,9 @@ import { CrossChannelAttribution } from "@/components/analytics/CrossChannelAttr
 import { ConversationalAnalyticsBot } from "@/components/analytics/ConversationalAnalyticsBot";
 import { FilterControls, FilterState } from "@/components/analytics/FilterControls";
 import { WidgetCustomizer, WidgetConfig } from "@/components/analytics/WidgetCustomizer";
+import { FeatureIntroCard } from "@/components/shared/FeatureIntroCard";
 import { useAnalytics } from "@/hooks/useAnalytics";
-import { RefreshCw, Download, Settings } from "lucide-react";
+import { RefreshCw, Download, Settings, BarChart3 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
 const AnalyticsPage = () => {
@@ -85,6 +86,31 @@ const AnalyticsPage = () => {
           </Button>
         </div>
       </div>
+
+      <FeatureIntroCard
+        title="Analytics Platform"
+        description="Get comprehensive insights into your marketing performance across all channels with AI-powered analytics and predictive intelligence."
+        features={[
+          "Cross-channel Performance Tracking",
+          "AI-Powered Insights & Predictions",
+          "Real-time Anomaly Detection",
+          "Conversational Data Queries",
+          "A/B Testing & Optimization",
+          "Competitor Intelligence",
+          "Audience Segmentation",
+          "Custom Dashboards"
+        ]}
+        benefits={[
+          "Make data-driven decisions with unified cross-channel metrics",
+          "Identify growth opportunities through predictive analytics",
+          "Catch performance issues early with anomaly detection",
+          "Save time with natural language data queries",
+          "Optimize campaigns through advanced A/B testing",
+          "Stay ahead of competition with intelligence monitoring"
+        ]}
+        icon={BarChart3}
+        variant="info"
+      />
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
         <TabsList className="grid w-full grid-cols-9">

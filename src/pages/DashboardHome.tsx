@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { MetricsCard } from "@/components/shared/MetricsCard";
 import { PerformanceChart } from "@/components/shared/PerformanceChart";
+import { FeatureIntroCard } from "@/components/shared/FeatureIntroCard";
 import { useUnifiedAnalytics } from "@/hooks/useUnifiedAnalytics";
 import { useEngagement } from "@/hooks/useEngagement";
 import { 
@@ -20,7 +21,8 @@ import {
   Activity,
   AlertCircle,
   CheckCircle,
-  Clock
+  Clock,
+  Home
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -52,6 +54,31 @@ const DashboardHome = () => {
           Here's what's happening with your marketing today
         </p>
       </div>
+
+      <FeatureIntroCard
+        title="AI Marketing Command Center"
+        description="Your unified hub for AI-powered marketing automation, analytics, and optimization across all channels."
+        features={[
+          "Unified Analytics Dashboard",
+          "AI Content Generation",
+          "SEO Optimization Suite",
+          "Campaign Automation",
+          "Social Media Management",
+          "Email Marketing",
+          "CRM Integration",
+          "Performance Tracking"
+        ]}
+        benefits={[
+          "Save hours daily with AI-powered content creation",
+          "Increase ROI through data-driven optimization",
+          "Scale your marketing efforts across all channels",
+          "Make smarter decisions with unified analytics",
+          "Automate repetitive tasks to focus on strategy",
+          "Improve engagement with personalized campaigns"
+        ]}
+        icon={Home}
+        variant="default"
+      />
 
       {/* Unified Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">

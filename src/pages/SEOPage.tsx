@@ -10,6 +10,7 @@ import { GenerativeEngineOptimization } from '@/components/seo/GenerativeEngineO
 import { SEOAudit } from '@/components/seo/SEOAudit';
 import { SEOBriefGenerator } from '@/components/seo/SEOBriefGenerator';
 import { AIVisibilityTracker } from '@/components/seo/AIVisibilityTracker';
+import { FeatureIntroCard } from '@/components/shared/FeatureIntroCard';
 import { useSEOData } from '@/hooks/useSEOData';
 import { 
   Search, 
@@ -56,6 +57,31 @@ export default function SEOPage() {
           </Badge>
         </div>
       </div>
+
+      <FeatureIntroCard
+        title="SEO Optimization Suite"
+        description="Comprehensive SEO tools powered by AI to improve your search rankings and drive organic traffic across traditional and generative search engines."
+        features={[
+          "Real-time SEO Audits",
+          "AI Keyword Research",
+          "Content Optimization",
+          "Local SEO Management",
+          "Generative Engine Optimization",
+          "Technical SEO Analysis",
+          "Competitor Monitoring",
+          "AI Content Briefs"
+        ]}
+        benefits={[
+          "Improve search rankings with data-driven optimization",
+          "Discover high-value keywords with AI-powered research",
+          "Create SEO-optimized content that ranks higher",
+          "Dominate local search results with geo-targeting",
+          "Prepare for the future of AI-powered search",
+          "Fix technical issues that hurt your rankings"
+        ]}
+        icon={Search}
+        variant="success"
+      />
 
       {/* Quick Stats */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
