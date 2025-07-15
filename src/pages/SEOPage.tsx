@@ -9,6 +9,9 @@ import { LocalSEO } from '@/components/seo/LocalSEO';
 import { CompetitorAnalysis } from '@/components/seo/CompetitorAnalysis';
 import { SEOAudit } from '@/components/seo/SEOAudit';
 import { GeoOptimizationModule } from '@/components/seo/GeoOptimizationModule';
+import { SEOBriefGenerator } from '@/components/seo/SEOBriefGenerator';
+import { AIVisibilityTracker } from '@/components/seo/AIVisibilityTracker';
+import { CompetitorGeoGapAnalysis } from '@/components/seo/CompetitorGeoGapAnalysis';
 import { useSEOData } from '@/hooks/useSEOData';
 import { 
   Search, 
@@ -18,7 +21,9 @@ import {
   CheckCircle, 
   TrendingUp,
   Target,
-  Globe
+  Globe,
+  Bot,
+  BarChart3
 } from 'lucide-react';
 
 export default function SEOPage() {
@@ -111,7 +116,7 @@ export default function SEOPage() {
 
       {/* Main Content */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-        <TabsList className="grid w-full grid-cols-7">
+        <TabsList className="grid w-full grid-cols-9 lg:grid-cols-9">
           <TabsTrigger value="overview" className="flex items-center gap-2">
             <Globe className="w-4 h-4" />
             Overview
@@ -128,13 +133,21 @@ export default function SEOPage() {
             <Target className="w-4 h-4" />
             GEO
           </TabsTrigger>
+          <TabsTrigger value="brief" className="flex items-center gap-2">
+            <FileText className="w-4 h-4" />
+            Brief
+          </TabsTrigger>
+          <TabsTrigger value="ai" className="flex items-center gap-2">
+            <Bot className="w-4 h-4" />
+            AI Visibility
+          </TabsTrigger>
+          <TabsTrigger value="gaps" className="flex items-center gap-2">
+            <BarChart3 className="w-4 h-4" />
+            Gaps
+          </TabsTrigger>
           <TabsTrigger value="local" className="flex items-center gap-2">
             <MapPin className="w-4 h-4" />
             Local SEO
-          </TabsTrigger>
-          <TabsTrigger value="competitors" className="flex items-center gap-2">
-            <Users className="w-4 h-4" />
-            Competitors
           </TabsTrigger>
           <TabsTrigger value="audit" className="flex items-center gap-2">
             <CheckCircle className="w-4 h-4" />
@@ -156,6 +169,18 @@ export default function SEOPage() {
 
         <TabsContent value="geo" className="space-y-4">
           <GeoOptimizationModule />
+        </TabsContent>
+
+        <TabsContent value="brief" className="space-y-4">
+          <SEOBriefGenerator />
+        </TabsContent>
+
+        <TabsContent value="ai" className="space-y-4">
+          <AIVisibilityTracker />
+        </TabsContent>
+
+        <TabsContent value="gaps" className="space-y-4">
+          <CompetitorGeoGapAnalysis />
         </TabsContent>
 
         <TabsContent value="local" className="space-y-4">
