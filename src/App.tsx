@@ -11,6 +11,7 @@ import CalendarPage from "./pages/CalendarPage";
 import SEOPage from "./pages/SEOPage";
 import AnalyticsPage from "./pages/AnalyticsPage";
 import CampaignsPage from "./pages/CampaignsPage";
+import { ContentGenerator } from "./components/ContentGenerator";
 
 const queryClient = new QueryClient();
 
@@ -24,6 +25,17 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/dashboard" element={<DashboardLayout />}>
             <Route index element={<DashboardHome />} />
+            <Route path="content" element={
+              <div className="space-y-6">
+                <div>
+                  <h1 className="text-3xl font-bold tracking-tight">Content Generator</h1>
+                  <p className="text-muted-foreground mt-2">
+                    Create engaging content for your social media and blog with AI assistance
+                  </p>
+                </div>
+                <ContentGenerator />
+              </div>
+            } />
             <Route path="calendar" element={<CalendarPage />} />
             <Route path="seo" element={<SEOPage />} />
             <Route path="analytics" element={<AnalyticsPage />} />
