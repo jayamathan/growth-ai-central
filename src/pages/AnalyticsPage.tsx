@@ -8,6 +8,9 @@ import { ContentAnalytics } from "@/components/analytics/ContentAnalytics";
 import { AudienceInsights } from "@/components/analytics/AudienceInsights";
 import { CompetitorIntelligence } from "@/components/analytics/CompetitorIntelligence";
 import { PredictiveAnalytics } from "@/components/analytics/PredictiveAnalytics";
+import { ABTestInsightsBot } from "@/components/analytics/ABTestInsightsBot";
+import { SmartRecommendationsEngine } from "@/components/analytics/SmartRecommendationsEngine";
+import { AnomalyDetection } from "@/components/analytics/AnomalyDetection";
 import { FilterControls, FilterState } from "@/components/analytics/FilterControls";
 import { WidgetCustomizer, WidgetConfig } from "@/components/analytics/WidgetCustomizer";
 import { useAnalytics } from "@/hooks/useAnalytics";
@@ -23,6 +26,10 @@ const AnalyticsPage = () => {
     competitors, 
     predictions, 
     recommendations,
+    abTests,
+    smartRecommendations,
+    anomalies,
+    anomalySettings,
     isLoading, 
     refreshData,
     exportReport
@@ -77,13 +84,16 @@ const AnalyticsPage = () => {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-        <TabsList className="grid w-full grid-cols-6">
+        <TabsList className="grid w-full grid-cols-9">
           <TabsTrigger value="overview">Overview</TabsTrigger>
           <TabsTrigger value="channels">Channels</TabsTrigger>
           <TabsTrigger value="content">Content</TabsTrigger>
           <TabsTrigger value="audience">Audience</TabsTrigger>
           <TabsTrigger value="competitors">Competitors</TabsTrigger>
           <TabsTrigger value="ai">AI Insights</TabsTrigger>
+          <TabsTrigger value="abtest">A/B Tests</TabsTrigger>
+          <TabsTrigger value="recommendations">Smart Rec</TabsTrigger>
+          <TabsTrigger value="anomalies">Anomalies</TabsTrigger>
         </TabsList>
 
         <TabsContent value="overview" className="space-y-4">
@@ -108,6 +118,18 @@ const AnalyticsPage = () => {
 
         <TabsContent value="ai" className="space-y-4">
           <PredictiveAnalytics predictions={predictions} recommendations={recommendations} />
+        </TabsContent>
+
+        <TabsContent value="abtest" className="space-y-4">
+          <ABTestInsightsBot abTests={abTests} />
+        </TabsContent>
+
+        <TabsContent value="recommendations" className="space-y-4">
+          <SmartRecommendationsEngine recommendations={smartRecommendations} />
+        </TabsContent>
+
+        <TabsContent value="anomalies" className="space-y-4">
+          <AnomalyDetection anomalies={anomalies} settings={anomalySettings} />
         </TabsContent>
       </Tabs>
     </div>

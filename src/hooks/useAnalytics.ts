@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { AnalyticsState, ChannelMetrics, ContentPerformance, AudienceInsight, CompetitorData, PredictiveInsight, AIRecommendation, AnalyticsOverview, CustomerJourney, ReportConfig } from '@/types/analytics';
+import { AnalyticsState, ChannelMetrics, ContentPerformance, AudienceInsight, CompetitorData, PredictiveInsight, AIRecommendation, AnalyticsOverview, CustomerJourney, ReportConfig, ABTestResult, ABTestChat, SmartRecommendation, AnomalyEvent, AnomalySettings } from '@/types/analytics';
 
 const mockChannels: ChannelMetrics[] = [
   {
@@ -330,6 +330,198 @@ const mockOverview: AnalyticsOverview = {
   }
 };
 
+// Mock A/B Test Data
+const mockABTests: ABTestResult[] = [
+  {
+    testId: 'test-1',
+    testName: 'Email Subject Line Test',
+    status: 'completed',
+    startDate: '2024-01-15',
+    endDate: '2024-01-22',
+    variants: [
+      {
+        id: 'variant-a',
+        name: 'Control - Direct Approach',
+        type: 'email',
+        content: {
+          subject: 'New Marketing Tool Available',
+          body: 'Check out our latest marketing automation features.',
+          cta: 'Learn More'
+        },
+        metrics: {
+          impressions: 5000,
+          opens: 1200,
+          clicks: 180,
+          conversions: 25,
+          revenue: 2500,
+          openRate: 24.0,
+          clickRate: 15.0,
+          conversionRate: 13.9
+        }
+      },
+      {
+        id: 'variant-b',
+        name: 'Test - Urgency Focused',
+        type: 'email',
+        content: {
+          subject: 'Limited Time: Transform Your Marketing Today',
+          body: 'Don\'t miss out on our exclusive marketing automation features.',
+          cta: 'Get Started Now'
+        },
+        metrics: {
+          impressions: 5000,
+          opens: 1416,
+          clicks: 233,
+          conversions: 38,
+          revenue: 3800,
+          openRate: 28.3,
+          clickRate: 16.5,
+          conversionRate: 16.3
+        }
+      }
+    ],
+    winnerVariant: 'variant-b',
+    statisticalSignificance: 95.2,
+    confidenceLevel: 95,
+    sampleSize: 10000,
+    duration: 7,
+    aiInsights: {
+      summary: 'Variant B performed 18% better in open rates due to urgency cues and personalization',
+      keyFindings: [
+        'Urgency in subject line increased open rates by 18%',
+        'Action-oriented CTA improved click-through by 10%',
+        'Personalized tone resonated better with audience'
+      ],
+      recommendations: [
+        'Use urgency indicators in future campaigns',
+        'Test more personalized subject lines',
+        'Implement scarcity messaging for better conversion'
+      ],
+      reasonForWin: 'The urgency-focused approach triggered immediate action and created a sense of exclusivity'
+    }
+  }
+];
+
+// Mock Smart Recommendations
+const mockSmartRecommendations: SmartRecommendation[] = [
+  {
+    id: 'smart-1',
+    type: 'timing',
+    priority: 'high',
+    title: 'Optimize Email Send Time',
+    description: 'Send emails at 11 AM on Tuesdays for 23% higher open rates',
+    expectedImpact: '+23% open rate, +15% click rate',
+    effort: 'low',
+    roi: 4.2,
+    actionItems: [
+      'Update email automation schedule',
+      'Test Tuesday 11 AM send time',
+      'Monitor performance for 2 weeks'
+    ],
+    implementationTime: '30 minutes',
+    impactScore: 85,
+    category: 'timing',
+    triggers: ['low_engagement', 'suboptimal_timing'],
+    userData: {
+      state: 'new'
+    },
+    aiReasoning: 'Analysis of 6-month email performance shows Tuesday 11 AM has highest engagement',
+    successProbability: 87
+  },
+  {
+    id: 'smart-2',
+    type: 'content',
+    priority: 'medium',
+    title: 'Create Video Content',
+    description: 'Add video content to LinkedIn posts for 40% higher engagement',
+    expectedImpact: '+40% engagement, +25% shares',
+    effort: 'medium',
+    roi: 3.8,
+    actionItems: [
+      'Plan video content calendar',
+      'Set up video recording setup',
+      'Create video templates'
+    ],
+    implementationTime: '2 weeks',
+    impactScore: 78,
+    category: 'content',
+    triggers: ['engagement_decline', 'competitor_advantage'],
+    userData: {
+      state: 'new'
+    },
+    aiReasoning: 'Video content shows 40% higher engagement rates across similar audiences',
+    successProbability: 82
+  }
+];
+
+// Mock Anomaly Data
+const mockAnomalies: AnomalyEvent[] = [
+  {
+    id: 'anomaly-1',
+    type: 'performance_drop',
+    severity: 'high',
+    channel: 'Instagram',
+    metric: 'engagement_rate',
+    currentValue: 5.2,
+    expectedValue: 7.8,
+    deviationPercentage: -33.3,
+    detectedAt: '2024-01-20T14:30:00Z',
+    status: 'active',
+    aiInsights: {
+      possibleCauses: [
+        'Algorithm change affecting post visibility',
+        'Seasonal content preferences shift',
+        'Competitor increased posting frequency'
+      ],
+      quickFixes: [
+        'Post during peak engagement hours (2-4 PM)',
+        'Use trending hashtags in your niche',
+        'Increase story posting frequency'
+      ],
+      longTermSolutions: [
+        'Diversify content types (more video/reels)',
+        'Build stronger community engagement',
+        'Develop influencer partnerships'
+      ]
+    },
+    alertSent: true
+  }
+];
+
+// Mock Anomaly Settings
+const mockAnomalySettings: AnomalySettings = {
+  globalSensitivity: 'medium',
+  thresholds: [
+    {
+      channel: 'LinkedIn',
+      metric: 'engagement_rate',
+      sensitivity: 'high',
+      threshold: 15,
+      alertEnabled: true,
+      alertChannels: ['email', 'push']
+    },
+    {
+      channel: 'Instagram',
+      metric: 'engagement_rate',
+      sensitivity: 'medium',
+      threshold: 20,
+      alertEnabled: true,
+      alertChannels: ['email', 'slack']
+    }
+  ],
+  alertPreferences: {
+    email: true,
+    sms: false,
+    push: true,
+    slack: true
+  },
+  quietHours: {
+    enabled: true,
+    start: '22:00',
+    end: '08:00'
+  }
+};
+
 export const useAnalytics = () => {
   const [state, setState] = useState<AnalyticsState>({
     overview: mockOverview,
@@ -341,6 +533,11 @@ export const useAnalytics = () => {
     recommendations: [],
     journeys: [],
     reports: [],
+    abTests: [],
+    abTestChats: [],
+    smartRecommendations: [],
+    anomalies: [],
+    anomalySettings: mockAnomalySettings,
     isLoading: true,
     error: null
   });
@@ -362,6 +559,10 @@ export const useAnalytics = () => {
           competitors: mockCompetitors,
           predictions: mockPredictions,
           recommendations: mockRecommendations,
+          abTests: mockABTests,
+          abTestChats: [],
+          smartRecommendations: mockSmartRecommendations,
+          anomalies: mockAnomalies,
           isLoading: false
         }));
       } catch (error) {

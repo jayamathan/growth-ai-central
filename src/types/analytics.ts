@@ -145,6 +145,130 @@ export interface ReportConfig {
   nextScheduled?: string;
 }
 
+// A/B Test Interfaces
+export interface ABTestVariant {
+  id: string;
+  name: string;
+  type: 'email' | 'social' | 'landing_page' | 'ad';
+  content: {
+    subject?: string;
+    headline?: string;
+    body?: string;
+    cta?: string;
+    image?: string;
+  };
+  metrics: {
+    impressions: number;
+    opens: number;
+    clicks: number;
+    conversions: number;
+    revenue: number;
+    openRate: number;
+    clickRate: number;
+    conversionRate: number;
+  };
+}
+
+export interface ABTestResult {
+  testId: string;
+  testName: string;
+  status: 'running' | 'completed' | 'paused';
+  startDate: string;
+  endDate?: string;
+  variants: ABTestVariant[];
+  winnerVariant?: string;
+  statisticalSignificance: number;
+  confidenceLevel: number;
+  sampleSize: number;
+  duration: number;
+  aiInsights: {
+    summary: string;
+    keyFindings: string[];
+    recommendations: string[];
+    reasonForWin: string;
+  };
+}
+
+export interface ABTestChat {
+  id: string;
+  testId: string;
+  messages: {
+    id: string;
+    role: 'user' | 'assistant';
+    content: string;
+    timestamp: string;
+  }[];
+  isTyping: boolean;
+}
+
+// Smart Recommendations Interfaces
+export interface SmartRecommendation extends AIRecommendation {
+  impactScore: number;
+  category: 'timing' | 'content' | 'audience' | 'channel' | 'budget';
+  triggers: string[];
+  userData?: {
+    state: 'new' | 'accepted' | 'snoozed' | 'rejected';
+    actionDate?: string;
+    feedback?: string;
+  };
+  aiReasoning: string;
+  successProbability: number;
+}
+
+export interface OptimalTiming {
+  channel: string;
+  bestDays: string[];
+  bestHours: number[];
+  timezone: string;
+  audience: string;
+  expectedImprovement: number;
+}
+
+// Anomaly Detection Interfaces
+export interface AnomalyEvent {
+  id: string;
+  type: 'performance_drop' | 'engagement_spike' | 'conversion_anomaly' | 'budget_overspend';
+  severity: 'low' | 'medium' | 'high' | 'critical';
+  channel: string;
+  metric: string;
+  currentValue: number;
+  expectedValue: number;
+  deviationPercentage: number;
+  detectedAt: string;
+  status: 'active' | 'acknowledged' | 'resolved';
+  aiInsights: {
+    possibleCauses: string[];
+    quickFixes: string[];
+    longTermSolutions: string[];
+  };
+  alertSent: boolean;
+}
+
+export interface AnomalyThreshold {
+  channel: string;
+  metric: string;
+  sensitivity: 'low' | 'medium' | 'high';
+  threshold: number;
+  alertEnabled: boolean;
+  alertChannels: ('email' | 'sms' | 'push' | 'slack')[];
+}
+
+export interface AnomalySettings {
+  globalSensitivity: 'low' | 'medium' | 'high';
+  thresholds: AnomalyThreshold[];
+  alertPreferences: {
+    email: boolean;
+    sms: boolean;
+    push: boolean;
+    slack: boolean;
+  };
+  quietHours: {
+    enabled: boolean;
+    start: string;
+    end: string;
+  };
+}
+
 export interface AnalyticsState {
   overview: AnalyticsOverview;
   channels: ChannelMetrics[];
@@ -155,6 +279,12 @@ export interface AnalyticsState {
   recommendations: AIRecommendation[];
   journeys: CustomerJourney[];
   reports: ReportConfig[];
+  // New AI Optimization features
+  abTests: ABTestResult[];
+  abTestChats: ABTestChat[];
+  smartRecommendations: SmartRecommendation[];
+  anomalies: AnomalyEvent[];
+  anomalySettings: AnomalySettings;
   isLoading: boolean;
   error: string | null;
 }
