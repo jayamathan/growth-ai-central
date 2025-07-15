@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { AnalyticsOverviewComponent } from "@/components/analytics/AnalyticsOverview";
 import { ChannelPerformance } from "@/components/analytics/ChannelPerformance";
 import { ContentAnalytics } from "@/components/analytics/ContentAnalytics";
@@ -113,17 +114,82 @@ const AnalyticsPage = () => {
       />
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-        <TabsList className="grid w-full grid-cols-9">
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="channels">Channels</TabsTrigger>
-          <TabsTrigger value="content">Content</TabsTrigger>
-          <TabsTrigger value="audience">Audience</TabsTrigger>
-          <TabsTrigger value="competitors">Competitors</TabsTrigger>
-          <TabsTrigger value="ai">AI Insights</TabsTrigger>
-          <TabsTrigger value="abtest">A/B Tests</TabsTrigger>
-          <TabsTrigger value="recommendations">Smart Rec</TabsTrigger>
-          <TabsTrigger value="anomalies">Anomalies</TabsTrigger>
-        </TabsList>
+        <TooltipProvider>
+          <TabsList className="grid w-full grid-cols-9">
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <TabsTrigger value="overview">Overview</TabsTrigger>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>High-level dashboard showing unified metrics across all your marketing channels</p>
+              </TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <TabsTrigger value="channels">Channels</TabsTrigger>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Performance analysis for each marketing channel: social media, email, paid ads, and organic</p>
+              </TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <TabsTrigger value="content">Content</TabsTrigger>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Content performance metrics including engagement, reach, and conversion rates</p>
+              </TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <TabsTrigger value="audience">Audience</TabsTrigger>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Audience insights including demographics, behavior patterns, and segmentation</p>
+              </TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <TabsTrigger value="competitors">Competitors</TabsTrigger>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Competitive intelligence monitoring competitor performance and market positioning</p>
+              </TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <TabsTrigger value="ai">AI Insights</TabsTrigger>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>AI-powered predictive analytics and personalized recommendations for optimization</p>
+              </TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <TabsTrigger value="abtest">A/B Tests</TabsTrigger>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>A/B testing insights with statistical significance and optimization recommendations</p>
+              </TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <TabsTrigger value="recommendations">Smart Rec</TabsTrigger>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>AI-driven recommendations engine for content, timing, and audience targeting</p>
+              </TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <TabsTrigger value="anomalies">Anomalies</TabsTrigger>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Automatic anomaly detection to identify performance issues and opportunities</p>
+              </TooltipContent>
+            </Tooltip>
+          </TabsList>
+        </TooltipProvider>
 
         <TabsContent value="overview" className="space-y-4">
           <AnalyticsOverviewComponent data={overview} />
