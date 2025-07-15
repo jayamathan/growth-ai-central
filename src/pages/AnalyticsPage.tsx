@@ -8,8 +8,11 @@ import { ContentAnalytics } from "@/components/analytics/ContentAnalytics";
 import { AudienceInsights } from "@/components/analytics/AudienceInsights";
 import { CompetitorIntelligence } from "@/components/analytics/CompetitorIntelligence";
 import { PredictiveAnalytics } from "@/components/analytics/PredictiveAnalytics";
+import { FilterControls, FilterState } from "@/components/analytics/FilterControls";
+import { WidgetCustomizer, WidgetConfig } from "@/components/analytics/WidgetCustomizer";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { RefreshCw, Download, Settings } from "lucide-react";
+import { toast } from "@/hooks/use-toast";
 
 const AnalyticsPage = () => {
   const { 
@@ -26,6 +29,19 @@ const AnalyticsPage = () => {
   } = useAnalytics();
 
   const [activeTab, setActiveTab] = useState("overview");
+  const [filters, setFilters] = useState<FilterState>({
+    dateRange: { from: undefined, to: undefined },
+    channels: [],
+    campaigns: []
+  });
+  const [showWidgetCustomizer, setShowWidgetCustomizer] = useState(false);
+  const [widgets, setWidgets] = useState<WidgetConfig[]>([
+    { id: 'overview', title: 'Overview Metrics', enabled: true, order: 0, size: 'large' },
+    { id: 'channels', title: 'Channel Performance', enabled: true, order: 1, size: 'large' }
+  ]);
+
+  const availableChannels = ['LinkedIn', 'Instagram', 'Twitter/X', 'Email', 'Blog/SEO', 'SMS', 'Paid Search', 'Display Ads'];
+  const availableCampaigns = ['Q4 Brand Campaign', 'Product Launch 2024', 'Holiday Sales'];
 
   if (isLoading) {
     return (

@@ -66,6 +66,45 @@ const mockChannels: ChannelMetrics[] = [
     roas: 3.5,
     trend: 'up',
     trendPercentage: 22.1
+  },
+  {
+    channel: 'SMS',
+    impressions: 25000,
+    engagement: 3200,
+    clicks: 1800,
+    conversions: 145,
+    revenue: 7200,
+    ctr: 7.20,
+    cpc: 0.85,
+    roas: 6.5,
+    trend: 'up',
+    trendPercentage: 28.4
+  },
+  {
+    channel: 'Paid Search',
+    impressions: 185000,
+    engagement: 12000,
+    clicks: 4800,
+    conversions: 320,
+    revenue: 18500,
+    ctr: 2.59,
+    cpc: 4.15,
+    roas: 3.8,
+    trend: 'up',
+    trendPercentage: 18.2
+  },
+  {
+    channel: 'Display Ads',
+    impressions: 145000,
+    engagement: 6200,
+    clicks: 2400,
+    conversions: 125,
+    revenue: 8200,
+    ctr: 1.66,
+    cpc: 3.42,
+    roas: 2.4,
+    trend: 'down',
+    trendPercentage: -5.8
   }
 ];
 
