@@ -6,124 +6,74 @@ import { PerformanceChart } from "@/components/shared/PerformanceChart";
 import { FeatureIntroCard } from "@/components/shared/FeatureIntroCard";
 import { useUnifiedAnalytics } from "@/hooks/useUnifiedAnalytics";
 import { useEngagement } from "@/hooks/useEngagement";
-import { 
-  PenTool, 
-  Calendar, 
-  BarChart3, 
-  TrendingUp, 
-  Users,
-  DollarSign,
-  Eye,
-  Target,
-  Mail,
-  Search,
-  MessageCircle,
-  Activity,
-  AlertCircle,
-  CheckCircle,
-  Clock,
-  Home
-} from "lucide-react";
+import { PenTool, Calendar, BarChart3, TrendingUp, Users, DollarSign, Eye, Target, Mail, Search, MessageCircle, Activity, AlertCircle, CheckCircle, Clock, Home } from "lucide-react";
 import { Link } from "react-router-dom";
-
 const DashboardHome = () => {
-  const { metrics, recentContent, recentActivity, loading } = useUnifiedAnalytics();
-  const { summary: engagementSummary } = useEngagement();
-
+  const {
+    metrics,
+    recentContent,
+    recentActivity,
+    loading
+  } = useUnifiedAnalytics();
+  const {
+    summary: engagementSummary
+  } = useEngagement();
   if (loading) {
-    return (
-      <div className="space-y-6">
+    return <div className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {[...Array(4)].map((_, i) => (
-            <Card key={i} className="animate-pulse">
+          {[...Array(4)].map((_, i) => <Card key={i} className="animate-pulse">
               <CardContent className="p-4">
                 <div className="h-16 bg-muted rounded"></div>
               </CardContent>
-            </Card>
-          ))}
+            </Card>)}
         </div>
-      </div>
-    );
+      </div>;
   }
-
-  return (
-    <div className="space-y-6">
+  return <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Welcome back!</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Welcome back to Command Center!</h1>
         <p className="text-muted-foreground mt-2">
           Here's what's happening with your marketing today
         </p>
       </div>
 
-      <FeatureIntroCard
-        title="AI Marketing Command Center"
-        description="Your unified hub for AI-powered marketing automation, analytics, and optimization across all channels."
-        features={[
-          "Unified Analytics Dashboard",
-          "AI Content Generation",
-          "SEO Optimization Suite",
-          "Campaign Automation",
-          "Social Media Management",
-          "Email Marketing",
-          "CRM Integration",
-          "Performance Tracking"
-        ]}
-        benefits={[
-          "Save hours daily with AI-powered content creation",
-          "Increase ROI through data-driven optimization",
-          "Scale your marketing efforts across all channels",
-          "Make smarter decisions with unified analytics",
-          "Automate repetitive tasks to focus on strategy",
-          "Improve engagement with personalized campaigns"
-        ]}
-        icon={Home}
-        variant="default"
-      />
+      <FeatureIntroCard title="AI Marketing Command Center" description="Your unified hub for AI-powered marketing automation, analytics, and optimization across all channels." features={["Unified Analytics Dashboard", "AI Content Generation", "SEO Optimization Suite", "Campaign Automation", "Social Media Management", "Email Marketing", "CRM Integration", "Performance Tracking"]} benefits={["Save hours daily with AI-powered content creation", "Increase ROI through data-driven optimization", "Scale your marketing efforts across all channels", "Make smarter decisions with unified analytics", "Automate repetitive tasks to focus on strategy", "Improve engagement with personalized campaigns"]} icon={Home} variant="default" />
 
       {/* Unified Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <MetricsCard
-          title="Total Revenue"
-          value={`$${(metrics.totalRevenue / 1000).toFixed(1)}K`}
-          change={metrics.revenueGrowth}
-          icon={DollarSign}
-          trend={metrics.revenueGrowth > 0 ? 'up' : 'down'}
-        />
-        <MetricsCard
-          title="Total Conversions"
-          value={metrics.totalConversions}
-          change={15.2}
-          icon={Target}
-          trend="up"
-        />
-        <MetricsCard
-          title="Engagement Rate"
-          value={`${metrics.engagementRate.toFixed(1)}%`}
-          change={8.3}
-          icon={MessageCircle}
-          trend="up"
-        />
-        <MetricsCard
-          title="Email Open Rate"
-          value={`${metrics.emailOpenRate.toFixed(1)}%`}
-          change={5.7}
-          icon={Mail}
-          trend="up"
-        />
+        <MetricsCard title="Total Revenue" value={`$${(metrics.totalRevenue / 1000).toFixed(1)}K`} change={metrics.revenueGrowth} icon={DollarSign} trend={metrics.revenueGrowth > 0 ? 'up' : 'down'} />
+        <MetricsCard title="Total Conversions" value={metrics.totalConversions} change={15.2} icon={Target} trend="up" />
+        <MetricsCard title="Engagement Rate" value={`${metrics.engagementRate.toFixed(1)}%`} change={8.3} icon={MessageCircle} trend="up" />
+        <MetricsCard title="Email Open Rate" value={`${metrics.emailOpenRate.toFixed(1)}%`} change={5.7} icon={Mail} trend="up" />
       </div>
 
       {/* Performance Overview */}
       <div className="grid md:grid-cols-2 gap-6">
-        <PerformanceChart
-          title="Channel Performance"
-          icon={BarChart3}
-          metrics={[
-            { name: 'Content Engagement', value: 87, target: 85, trend: 'up', trendValue: 8.3 },
-            { name: 'SEO Score', value: metrics.seoScore, target: 90, trend: 'up', trendValue: 15.3 },
-            { name: 'Social Reach', value: 76, target: 80, trend: 'stable', trendValue: 1.2 },
-            { name: 'Email Performance', value: metrics.emailOpenRate, target: 70, trend: 'up', trendValue: 5.7 },
-          ]}
-        />
+        <PerformanceChart title="Channel Performance" icon={BarChart3} metrics={[{
+        name: 'Content Engagement',
+        value: 87,
+        target: 85,
+        trend: 'up',
+        trendValue: 8.3
+      }, {
+        name: 'SEO Score',
+        value: metrics.seoScore,
+        target: 90,
+        trend: 'up',
+        trendValue: 15.3
+      }, {
+        name: 'Social Reach',
+        value: 76,
+        target: 80,
+        trend: 'stable',
+        trendValue: 1.2
+      }, {
+        name: 'Email Performance',
+        value: metrics.emailOpenRate,
+        target: 70,
+        trend: 'up',
+        trendValue: 5.7
+      }]} />
         
         <Card className="bg-gradient-card border-0 shadow-card">
           <CardHeader>
@@ -222,18 +172,11 @@ const DashboardHome = () => {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {recentContent.slice(0, 5).map((content) => (
-                <div key={content.id} className="flex items-center justify-between p-3 bg-background/50 rounded-lg">
+              {recentContent.slice(0, 5).map(content => <div key={content.id} className="flex items-center justify-between p-3 bg-background/50 rounded-lg">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center space-x-2 mb-1">
                       <Badge variant="outline" className="text-xs capitalize">{content.type}</Badge>
-                      <Badge 
-                        variant={
-                          content.status === 'published' ? 'default' : 
-                          content.status === 'scheduled' ? 'secondary' : 'outline'
-                        } 
-                        className="text-xs"
-                      >
+                      <Badge variant={content.status === 'published' ? 'default' : content.status === 'scheduled' ? 'secondary' : 'outline'} className="text-xs">
                         {content.status}
                       </Badge>
                     </div>
@@ -242,8 +185,7 @@ const DashboardHome = () => {
                       {content.performance.views} views • {content.performance.engagement} engagements
                     </div>
                   </div>
-                </div>
-              ))}
+                </div>)}
             </div>
           </CardContent>
         </Card>
@@ -254,52 +196,41 @@ const DashboardHome = () => {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {recentActivity.slice(0, 6).map((activity) => {
-                const getActivityIcon = () => {
-                  switch (activity.type) {
-                    case 'content_published':
-                      return <CheckCircle className="h-4 w-4 text-brand-success" />;
-                    case 'campaign_launched':
-                      return <Mail className="h-4 w-4 text-brand-primary" />;
-                    case 'lead_generated':
-                      return <Users className="h-4 w-4 text-brand-warning" />;
-                    case 'seo_improvement':
-                      return <TrendingUp className="h-4 w-4 text-brand-success" />;
-                    case 'engagement_spike':
-                      return <MessageCircle className="h-4 w-4 text-brand-primary" />;
-                    default:
-                      return <Clock className="h-4 w-4 text-muted-foreground" />;
-                  }
-                };
-
-                return (
-                  <div key={activity.id} className="flex items-start gap-4">
+              {recentActivity.slice(0, 6).map(activity => {
+              const getActivityIcon = () => {
+                switch (activity.type) {
+                  case 'content_published':
+                    return <CheckCircle className="h-4 w-4 text-brand-success" />;
+                  case 'campaign_launched':
+                    return <Mail className="h-4 w-4 text-brand-primary" />;
+                  case 'lead_generated':
+                    return <Users className="h-4 w-4 text-brand-warning" />;
+                  case 'seo_improvement':
+                    return <TrendingUp className="h-4 w-4 text-brand-success" />;
+                  case 'engagement_spike':
+                    return <MessageCircle className="h-4 w-4 text-brand-primary" />;
+                  default:
+                    return <Clock className="h-4 w-4 text-muted-foreground" />;
+                }
+              };
+              return <div key={activity.id} className="flex items-start gap-4">
                     <div className="mt-0.5">{getActivityIcon()}</div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
                         <p className="text-sm font-medium">{activity.title}</p>
-                        <Badge 
-                          variant={
-                            activity.impact === 'high' ? 'default' : 
-                            activity.impact === 'medium' ? 'secondary' : 'outline'
-                          }
-                          className="text-xs"
-                        >
+                        <Badge variant={activity.impact === 'high' ? 'default' : activity.impact === 'medium' ? 'secondary' : 'outline'} className="text-xs">
                           {activity.impact}
                         </Badge>
                       </div>
                       <p className="text-sm text-muted-foreground">{activity.description}</p>
                       <p className="text-xs text-muted-foreground">{activity.timestamp}</p>
                     </div>
-                  </div>
-                );
-              })}
+                  </div>;
+            })}
             </div>
           </CardContent>
         </Card>
       </div>
-    </div>
-  );
+    </div>;
 };
-
 export default DashboardHome;
