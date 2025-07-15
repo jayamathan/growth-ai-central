@@ -17,6 +17,9 @@ import {
   CheckCircle
 } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
+import { ScheduleModal, ScheduleData } from "./ScheduleModal";
+import { PublishModal } from "./PublishModal";
+import { useToast } from "@/hooks/use-toast";
 
 interface ContentPreviewProps {
   content: string;
@@ -35,6 +38,10 @@ export function ContentPreview({ content, contentType, isGenerating }: ContentPr
   const [editableContent, setEditableContent] = useState("");
   const [isEditing, setIsEditing] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
+  const [isScheduleModalOpen, setIsScheduleModalOpen] = useState(false);
+  const [isPublishModalOpen, setIsPublishModalOpen] = useState(false);
+  const [isPublishing, setIsPublishing] = useState(false);
+  const { toast } = useToast();
 
   // Update editable content when new content is generated
   useEffect(() => {
@@ -56,6 +63,34 @@ export function ContentPreview({ content, contentType, isGenerating }: ContentPr
 
   const handleCopy = () => {
     navigator.clipboard.writeText(editableContent);
+    toast({
+      title: "Copied to clipboard",
+      description: "Content has been copied to your clipboard.",
+    });
+  };
+
+  const handleSchedule = (scheduleData: ScheduleData) => {
+    // Mock scheduling logic
+    console.log("Scheduling content:", scheduleData);
+    toast({
+      title: "Content scheduled",
+      description: `Content will be published on ${scheduleData.date} at ${scheduleData.time} to ${scheduleData.platforms.join(", ")}.`,
+    });
+  };
+
+  const handlePublish = async (platforms: string[]) => {
+    setIsPublishing(true);
+    
+    // Mock publishing logic with delay
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    
+    setIsPublishing(false);
+    setIsPublishModalOpen(false);
+    
+    toast({
+      title: "Content published",
+      description: `Content has been published to ${platforms.join(", ")}.`,
+    });
   };
 
   const getContentTypeLabel = () => {
@@ -175,12 +210,22 @@ export function ContentPreview({ content, contentType, isGenerating }: ContentPr
             Copy
           </Button>
           
-          <Button size="sm" variant="outline" className="flex items-center gap-2">
+          <Button 
+            size="sm" 
+            variant="outline" 
+            className="flex items-center gap-2"
+            onClick={() => setIsScheduleModalOpen(true)}
+          >
             <Calendar className="w-4 h-4" />
             Schedule
           </Button>
           
-          <Button size="sm" variant="outline" className="flex items-center gap-2">
+          <Button 
+            size="sm" 
+            variant="outline" 
+            className="flex items-center gap-2"
+            onClick={() => setIsPublishModalOpen(true)}
+          >
             <Share className="w-4 h-4" />
             Publish
           </Button>
@@ -196,6 +241,21 @@ export function ContentPreview({ content, contentType, isGenerating }: ContentPr
           </div>
         </div>
       </CardContent>
+      
+      <ScheduleModal
+        isOpen={isScheduleModalOpen}
+        onClose={() => setIsScheduleModalOpen(false)}
+        onSchedule={handleSchedule}
+        contentType={contentType}
+      />
+      
+      <PublishModal
+        isOpen={isPublishModalOpen}
+        onClose={() => setIsPublishModalOpen(false)}
+        onPublish={handlePublish}
+        contentType={contentType}
+        isPublishing={isPublishing}
+      />
     </Card>
   );
 }
