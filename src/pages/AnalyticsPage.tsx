@@ -1,0 +1,101 @@
+import { useState } from "react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { AnalyticsOverviewComponent } from "@/components/analytics/AnalyticsOverview";
+import { ChannelPerformance } from "@/components/analytics/ChannelPerformance";
+import { ContentAnalytics } from "@/components/analytics/ContentAnalytics";
+import { AudienceInsights } from "@/components/analytics/AudienceInsights";
+import { CompetitorIntelligence } from "@/components/analytics/CompetitorIntelligence";
+import { PredictiveAnalytics } from "@/components/analytics/PredictiveAnalytics";
+import { useAnalytics } from "@/hooks/useAnalytics";
+import { RefreshCw, Download, Settings } from "lucide-react";
+
+const AnalyticsPage = () => {
+  const { 
+    overview, 
+    channels, 
+    content, 
+    audience, 
+    competitors, 
+    predictions, 
+    recommendations,
+    isLoading, 
+    refreshData,
+    exportReport
+  } = useAnalytics();
+
+  const [activeTab, setActiveTab] = useState("overview");
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <RefreshCw className="h-8 w-8 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold">Omnichannel Intelligence</h1>
+          <p className="text-muted-foreground">
+            Unified analytics and AI-powered insights across all channels
+          </p>
+        </div>
+        <div className="flex items-center space-x-2">
+          <Button variant="outline" size="sm" onClick={refreshData}>
+            <RefreshCw className="h-4 w-4 mr-2" />
+            Refresh
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => exportReport('pdf')}>
+            <Download className="h-4 w-4 mr-2" />
+            Export
+          </Button>
+          <Button variant="outline" size="sm">
+            <Settings className="h-4 w-4 mr-2" />
+            Settings
+          </Button>
+        </div>
+      </div>
+
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
+        <TabsList className="grid w-full grid-cols-6">
+          <TabsTrigger value="overview">Overview</TabsTrigger>
+          <TabsTrigger value="channels">Channels</TabsTrigger>
+          <TabsTrigger value="content">Content</TabsTrigger>
+          <TabsTrigger value="audience">Audience</TabsTrigger>
+          <TabsTrigger value="competitors">Competitors</TabsTrigger>
+          <TabsTrigger value="ai">AI Insights</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="overview" className="space-y-4">
+          <AnalyticsOverviewComponent data={overview} />
+        </TabsContent>
+
+        <TabsContent value="channels" className="space-y-4">
+          <ChannelPerformance data={channels} />
+        </TabsContent>
+
+        <TabsContent value="content" className="space-y-4">
+          <ContentAnalytics data={content} />
+        </TabsContent>
+
+        <TabsContent value="audience" className="space-y-4">
+          <AudienceInsights data={audience} />
+        </TabsContent>
+
+        <TabsContent value="competitors" className="space-y-4">
+          <CompetitorIntelligence data={competitors} />
+        </TabsContent>
+
+        <TabsContent value="ai" className="space-y-4">
+          <PredictiveAnalytics predictions={predictions} recommendations={recommendations} />
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+};
+
+export default AnalyticsPage;
