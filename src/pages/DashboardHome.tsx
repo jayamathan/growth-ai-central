@@ -28,37 +28,43 @@ const DashboardHome = () => {
           </Link>
         </Card>
 
-        <Card className="hover:shadow-md transition-shadow">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Scheduled Posts</CardTitle>
-            <Calendar className="h-4 w-4 text-brand-primary" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">12</div>
-            <p className="text-xs text-muted-foreground">This week</p>
-          </CardContent>
+        <Card className="hover:shadow-md transition-shadow cursor-pointer">
+          <Link to="/dashboard/calendar">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Scheduled Posts</CardTitle>
+              <Calendar className="h-4 w-4 text-brand-primary" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">12</div>
+              <p className="text-xs text-muted-foreground">This week</p>
+            </CardContent>
+          </Link>
         </Card>
 
-        <Card className="hover:shadow-md transition-shadow">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Engagement</CardTitle>
-            <TrendingUp className="h-4 w-4 text-brand-primary" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">+24%</div>
-            <p className="text-xs text-muted-foreground">vs last month</p>
-          </CardContent>
+        <Card className="hover:shadow-md transition-shadow cursor-pointer">
+          <Link to="/dashboard/analytics">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Engagement</CardTitle>
+              <TrendingUp className="h-4 w-4 text-brand-primary" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">+24%</div>
+              <p className="text-xs text-muted-foreground">vs last month</p>
+            </CardContent>
+          </Link>
         </Card>
 
-        <Card className="hover:shadow-md transition-shadow">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Analytics</CardTitle>
-            <BarChart3 className="h-4 w-4 text-brand-primary" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">View</div>
-            <p className="text-xs text-muted-foreground">Performance insights</p>
-          </CardContent>
+        <Card className="hover:shadow-md transition-shadow cursor-pointer">
+          <Link to="/dashboard/analytics">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Analytics</CardTitle>
+              <BarChart3 className="h-4 w-4 text-brand-primary" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">View</div>
+              <p className="text-xs text-muted-foreground">Performance insights</p>
+            </CardContent>
+          </Link>
         </Card>
       </div>
 
