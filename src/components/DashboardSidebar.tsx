@@ -7,7 +7,8 @@ import {
   Search,
   Users,
   FileText,
-  TrendingUp
+  TrendingUp,
+  Home
 } from "lucide-react";
 import {
   Sidebar,
@@ -21,6 +22,11 @@ import {
 } from "@/components/ui/sidebar";
 
 const navigationItems = [
+  {
+    title: "Dashboard Home",
+    url: "/dashboard",
+    icon: Home,
+  },
   {
     title: "Content Generator",
     url: "/dashboard/content",
