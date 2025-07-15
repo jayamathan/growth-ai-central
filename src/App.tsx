@@ -9,6 +9,7 @@ import { DashboardLayout } from "./components/DashboardLayout";
 import DashboardHome from "./pages/DashboardHome";
 import Dashboard from "./pages/Dashboard";
 import CalendarPage from "./pages/CalendarPage";
+import SEOPage from "./pages/SEOPage";
 
 const queryClient = new QueryClient();
 
@@ -24,6 +25,7 @@ const App = () => (
             <Route index element={<DashboardHome />} />
             <Route path="content" element={<Dashboard />} />
             <Route path="calendar" element={<CalendarPage />} />
+            <Route path="seo" element={<SEOPage />} />
           </Route>
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
