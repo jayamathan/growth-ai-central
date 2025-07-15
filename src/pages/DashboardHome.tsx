@@ -32,9 +32,7 @@ const DashboardHome = () => {
   return <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Welcome back to Command Center!</h1>
-        <p className="text-muted-foreground mt-2">
-          Here's what's happening with your marketing today
-        </p>
+        <p className="text-muted-foreground mt-2">Here's what's happening with your marketing today. This is your unified hub for AI-powered marketing automation, analytics, and optimization across all channels.</p>
       </div>
 
       <FeatureIntroCard title="AI Marketing Command Center" description="Your unified hub for AI-powered marketing automation, analytics, and optimization across all channels." features={["Unified Analytics Dashboard", "AI Content Generation", "SEO Optimization Suite", "Campaign Automation", "Social Media Management", "Email Marketing", "CRM Integration", "Performance Tracking"]} benefits={["Save hours daily with AI-powered content creation", "Increase ROI through data-driven optimization", "Scale your marketing efforts across all channels", "Make smarter decisions with unified analytics", "Automate repetitive tasks to focus on strategy", "Improve engagement with personalized campaigns"]} icon={Home} variant="default" />
