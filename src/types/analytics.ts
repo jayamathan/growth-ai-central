@@ -269,6 +269,61 @@ export interface AnomalySettings {
   };
 }
 
+// Omnichannel Intelligence Interfaces
+export interface UnifiedMetrics {
+  totalChannels: number;
+  crossChannelConversions: number;
+  attributionScore: number;
+  journeyComplexity: number;
+  touchpointEfficiency: number;
+  unifiedROI: number;
+  channelSynergy: number;
+}
+
+export interface AttributionModel {
+  type: 'first-click' | 'last-click' | 'ai-weighted' | 'time-decay';
+  weights: { [channel: string]: number };
+  confidence: number;
+  description: string;
+}
+
+export interface TouchpointInteraction {
+  id: string;
+  channel: string;
+  timestamp: string;
+  action: string;
+  value: number;
+  attribution: number;
+  position: number;
+}
+
+export interface ChannelContribution {
+  channel: string;
+  contributionPercentage: number;
+  contributionValue: number;
+  efficiency: number;
+  recommendedInvestment: number;
+  underutilized: boolean;
+}
+
+export interface ConversationalQuery {
+  id: string;
+  query: string;
+  interpretation: string;
+  responseType: 'chart' | 'table' | 'insight' | 'mixed';
+  context: string[];
+  timestamp: string;
+  response?: string;
+  followUp?: string[];
+}
+
+export interface CrossChannelJourney extends CustomerJourney {
+  attributionWeights: { [channel: string]: number };
+  totalTouchpoints: number;
+  conversionProbability: number;
+  journeyDuration: number;
+}
+
 export interface AnalyticsState {
   overview: AnalyticsOverview;
   channels: ChannelMetrics[];
@@ -285,6 +340,13 @@ export interface AnalyticsState {
   smartRecommendations: SmartRecommendation[];
   anomalies: AnomalyEvent[];
   anomalySettings: AnomalySettings;
+  // Omnichannel Intelligence features
+  unifiedMetrics: UnifiedMetrics;
+  attributionModels: AttributionModel[];
+  activeAttributionModel: string;
+  channelContributions: ChannelContribution[];
+  crossChannelJourneys: CrossChannelJourney[];
+  conversationalQueries: ConversationalQuery[];
   isLoading: boolean;
   error: string | null;
 }

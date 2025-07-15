@@ -11,6 +11,9 @@ import { PredictiveAnalytics } from "@/components/analytics/PredictiveAnalytics"
 import { ABTestInsightsBot } from "@/components/analytics/ABTestInsightsBot";
 import { SmartRecommendationsEngine } from "@/components/analytics/SmartRecommendationsEngine";
 import { AnomalyDetection } from "@/components/analytics/AnomalyDetection";
+import { UnifiedPerformanceDashboard } from "@/components/analytics/UnifiedPerformanceDashboard";
+import { CrossChannelAttribution } from "@/components/analytics/CrossChannelAttribution";
+import { ConversationalAnalyticsBot } from "@/components/analytics/ConversationalAnalyticsBot";
 import { FilterControls, FilterState } from "@/components/analytics/FilterControls";
 import { WidgetCustomizer, WidgetConfig } from "@/components/analytics/WidgetCustomizer";
 import { useAnalytics } from "@/hooks/useAnalytics";

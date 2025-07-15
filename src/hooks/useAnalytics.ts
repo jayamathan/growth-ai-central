@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { AnalyticsState, ChannelMetrics, ContentPerformance, AudienceInsight, CompetitorData, PredictiveInsight, AIRecommendation, AnalyticsOverview, CustomerJourney, ReportConfig, ABTestResult, ABTestChat, SmartRecommendation, AnomalyEvent, AnomalySettings } from '@/types/analytics';
+import { AnalyticsState, ChannelMetrics, ContentPerformance, AudienceInsight, CompetitorData, PredictiveInsight, AIRecommendation, AnalyticsOverview, CustomerJourney, ReportConfig, ABTestResult, ABTestChat, SmartRecommendation, AnomalyEvent, AnomalySettings, UnifiedMetrics, AttributionModel, ChannelContribution, CrossChannelJourney, ConversationalQuery } from '@/types/analytics';
 
 const mockChannels: ChannelMetrics[] = [
   {
@@ -522,6 +522,113 @@ const mockAnomalySettings: AnomalySettings = {
   }
 };
 
+// Mock Omnichannel Intelligence Data
+const mockUnifiedMetrics: UnifiedMetrics = {
+  totalChannels: 8,
+  crossChannelConversions: 1270,
+  attributionScore: 87.5,
+  journeyComplexity: 3.2,
+  touchpointEfficiency: 73.8,
+  unifiedROI: 4.2,
+  channelSynergy: 82.1
+};
+
+const mockAttributionModels: AttributionModel[] = [
+  {
+    type: 'first-click',
+    weights: { 'LinkedIn': 35, 'Email': 25, 'Blog/SEO': 20, 'Instagram': 15, 'SMS': 5 },
+    confidence: 78.5,
+    description: 'Attributes 100% credit to the first touchpoint in the customer journey'
+  },
+  {
+    type: 'last-click',
+    weights: { 'Email': 40, 'LinkedIn': 30, 'SMS': 20, 'Blog/SEO': 10 },
+    confidence: 82.3,
+    description: 'Attributes 100% credit to the last touchpoint before conversion'
+  },
+  {
+    type: 'ai-weighted',
+    weights: { 'LinkedIn': 28, 'Email': 24, 'Blog/SEO': 22, 'SMS': 15, 'Instagram': 11 },
+    confidence: 91.2,
+    description: 'AI-driven attribution based on engagement patterns and conversion influence'
+  },
+  {
+    type: 'time-decay',
+    weights: { 'Email': 35, 'LinkedIn': 25, 'SMS': 20, 'Blog/SEO': 15, 'Instagram': 5 },
+    confidence: 85.7,
+    description: 'More recent touchpoints receive higher attribution weights'
+  }
+];
+
+const mockChannelContributions: ChannelContribution[] = [
+  {
+    channel: 'LinkedIn',
+    contributionPercentage: 28.5,
+    contributionValue: 12125,
+    efficiency: 87.2,
+    recommendedInvestment: 15000,
+    underutilized: false
+  },
+  {
+    channel: 'Email',
+    contributionPercentage: 24.1,
+    contributionValue: 10245,
+    efficiency: 92.8,
+    recommendedInvestment: 12000,
+    underutilized: false
+  },
+  {
+    channel: 'Blog/SEO',
+    contributionPercentage: 21.8,
+    contributionValue: 9265,
+    efficiency: 78.4,
+    recommendedInvestment: 11000,
+    underutilized: true
+  },
+  {
+    channel: 'SMS',
+    contributionPercentage: 15.2,
+    contributionValue: 6460,
+    efficiency: 94.1,
+    recommendedInvestment: 8000,
+    underutilized: true
+  },
+  {
+    channel: 'Instagram',
+    contributionPercentage: 10.4,
+    contributionValue: 4420,
+    efficiency: 68.3,
+    recommendedInvestment: 6000,
+    underutilized: false
+  }
+];
+
+const mockCrossChannelJourneys: CrossChannelJourney[] = [
+  {
+    journeyId: 'journey-1',
+    customerId: 'customer-001',
+    touchpoints: [
+      { channel: 'LinkedIn', content: 'AI Marketing Post', timestamp: '2024-01-15T09:00:00Z', action: 'view', value: 0 },
+      { channel: 'Blog/SEO', content: 'AI Strategies Article', timestamp: '2024-01-16T14:30:00Z', action: 'read', value: 0 },
+      { channel: 'Email', content: 'Follow-up Newsletter', timestamp: '2024-01-18T11:00:00Z', action: 'click', value: 0 },
+      { channel: 'SMS', content: 'Limited Offer', timestamp: '2024-01-20T16:45:00Z', action: 'convert', value: 450 }
+    ],
+    totalValue: 450,
+    duration: 5,
+    conversionPath: ['LinkedIn', 'Blog/SEO', 'Email', 'SMS'],
+    attribution: [
+      { channel: 'LinkedIn', contribution: 25 },
+      { channel: 'Blog/SEO', contribution: 20 },
+      { channel: 'Email', contribution: 30 },
+      { channel: 'SMS', contribution: 25 }
+    ],
+    attributionWeights: { 'LinkedIn': 0.25, 'Blog/SEO': 0.20, 'Email': 0.30, 'SMS': 0.25 },
+    totalTouchpoints: 4,
+    conversionProbability: 87.5,
+    journeyDuration: 5
+  }
+];
+
 export const useAnalytics = () => {
   const [state, setState] = useState<AnalyticsState>({
     overview: mockOverview,
@@ -538,6 +645,13 @@ export const useAnalytics = () => {
     smartRecommendations: [],
     anomalies: [],
     anomalySettings: mockAnomalySettings,
+    // Omnichannel Intelligence
+    unifiedMetrics: mockUnifiedMetrics,
+    attributionModels: mockAttributionModels,
+    activeAttributionModel: 'ai-weighted',
+    channelContributions: mockChannelContributions,
+    crossChannelJourneys: mockCrossChannelJourneys,
+    conversationalQueries: [],
     isLoading: true,
     error: null
   });
