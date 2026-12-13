@@ -1,3 +1,42 @@
+# Growth AI Central — Enterprise Omnichannel Marketing & Revenue Intelligence
+
+[![Live Application](https://img.shields.io/badge/Live%20Application-growth--ai--central.lovable.app-00C49F?style=for-the-badge&logo=vercel&logoColor=white)](https://growth-ai-central.lovable.app)
+[![Lovable Project](https://img.shields.io/badge/Lovable%20Studio-Project%20Workspace-7C3AED?style=for-the-badge&logo=sparkles&logoColor=white)](https://lovable.dev/projects/5667e2fa-51bb-46f0-8295-b6a7c9c10d02)
+[![Interactive Preview](https://img.shields.io/badge/Interactive%20Preview-Sandbox%20Environment-0284C7?style=for-the-badge&logo=googlechrome&logoColor=white)](https://id-preview--5667e2fa-51bb-46f0-8295-b6a7c9c10d02.lovable.app)
+[![Framework](https://img.shields.io/badge/Framework-React%2018%20%7C%20TypeScript%205%20%7C%20Tailwind-38B2AC?style=for-the-badge&logo=react&logoColor=white)](https://vitejs.dev/)
+
+> **A next-generation enterprise marketing operating system that bridges creative generation, inventory-aware campaign automation, multi-touch attribution, and Generative Engine Optimization (GEO).**
+
+---
+
+## 📌 Executive Links for Reviewers & Hiring Teams
+
+| Resource | Purpose | Direct Link |
+| :--- | :--- | :--- |
+| 🚀 **Live Production App** | Primary deployed web application | [growth-ai-central.lovable.app](https://growth-ai-central.lovable.app) |
+| 🛠️ **Lovable Studio Project** | Prompt lineage, component graphs, and workspace | [lovable.dev/projects/5667e2fa-51bb-46f0-8295-b6a7c9c10d02](https://lovable.dev/projects/5667e2fa-51bb-46f0-8295-b6a7c9c10d02) |
+| 🧪 **Interactive Sandbox** | Uncached staging preview for runtime inspection | [id-preview--5667e2fa...lovable.app](https://id-preview--5667e2fa-51bb-46f0-8295-b6a7c9c10d02.lovable.app) |
+
+---
+
+## 🧠 Executive Summary & PM Thinking
+
+Modern digital marketing teams suffer from **acute tool fragmentation** and **attribution blindness**:
+* Creative teams work in isolated content generation tools without real-time inventory or CRM context.
+* Performance marketers struggle with siloed analytics, unable to measure cross-channel lift across paid, social, email, and organic touchpoints.
+* SEO teams focus solely on traditional search rankings, missing the shift toward **Generative Engine Optimization (GEO)** — brand visibility and citations inside LLM-driven engines (ChatGPT, Claude, Perplexity, Google SGE).
+* E-commerce businesses waste ad spend marketing products that are low or out of stock.
+
+### The Solution: A Unified Revenue Acceleration Intelligence Layer
+
+Growth AI Central connects e-commerce catalog data (Shopify), customer lifecycle signals (HubSpot/CRM), multi-channel campaign deployment, and AI-driven attribution in a single operational platform.
+
+| 🛍️ E-Commerce & CRM | 🧠 Intelligence Suite | ⚡ Execution Engine |
+| :--- | :--- | :--- |
+| • **Shopify 24h Sync** (Live catalog & inventory) | • **Cross-Channel Attribution** (First, last & multi-touch) | • **AI Copy & Video Scripts** (Hooks, B-roll & CTAs) |
+| • **Inventory-Aware Rules** (Suppresses OOS ads) | • **AI-Weighted Modeling** (Data-driven budget shift) | • **Drag-and-Drop Email Builder** (With tokens) |
+| • **Behavioral Lead Scoring** (0–100 engagement) | • **Conversational Analytics Bot** (Natural language SQL) | • **Spam & Health Validator** (Pre-send checks) |
+| • **High-Value Lead Alerts** (Automated outreach triggers) | • **GEO & AI Search Audits** (ChatGPT/Perplexity citations) | • **Multi-Platform Content Calendar** (Unified scheduling) |
 
 ---
 
@@ -66,4 +105,4 @@ This application was engineered using **Lovable's AI-augmented full-stack workfl
 
 ---
 
-*Designed, architected, and prototyped by Jayamathan S*
+*Designed, architected, and prototyped by **[Jayamathan S]** using Lovable.*
